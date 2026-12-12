@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotizador de campañas TikTok</title>
+<meta name="claude:search" content="Calculadora de tarifas y cotizador de campañas para creadoras de contenido de TikTok en Perú. Se ingresan seguidores, vistas y audiencia, y la herramienta sugiere precios por formato con rango mínimo y premium, y arma una propuesta para la marca con derechos de uso, exclusividad y recibo por honorarios. Diseño móvil en tonos vino y rosado, exporta a WhatsApp y PDF. También conocido como tarifario de influencer o rate card.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="band top">
+  <h1 id="hello">Hola, creadora</h1>
+  <p class="sub"><span id="stepLabel">Paso 1 de 4 · Perfil</span></p>
+  <nav class="steps" aria-label="Pasos">
+    <button type="button" data-go="1" aria-label="Paso 1: Perfil"></button>
+    <button type="button" data-go="2" aria-label="Paso 2: Audiencia"></button>
+    <button type="button" data-go="3" aria-label="Paso 3: Tarifario"></button>
+    <button type="button" data-go="4" aria-label="Paso 4: Cotizador"></button>
+  </nav>
+  <button type="button" class="pill" id="howBtn">¿Cómo se calcula?</button>
+</header>
+
+<main class="band">
+  <!-- Paso 1 -->
+  <section class="step" data-step="1">
+    <div class="card">
+      <h2>Tu cuenta de TikTok</h2>
+      <label for="handle">Usuario</label>
+      <div class="affix"><span>@</span><input id="handle" autocomplete="off" autocapitalize="off" placeholder="tuusuario"></div>
+      <div class="grid2">
+        <div><label for="followers">Seguidores</label><input id="followers" type="number" inputmode="numeric" min="0" step="100"></div>
+        <div><label for="avgViews">Vistas promedio por video</label><input id="avgViews" type="number" inputmode="numeric" min="0" step="100"></div>
+      </div>
+      <p class="hint">Vistas: usa el promedio de tus últimos 10 videos, sin contar el que se hizo viral.</p>
+      <label for="engagement">Engagement (%)</label>
+      <input id="engagement" type="number" inputmode="decimal" min="0" step="0.1">
+      <p class="hint">(me gusta + comentarios + compartidos) ÷ vistas × 100. Lo sano en TikTok es 5% a 12%. Déjalo vacío si no lo sabes.</p>
+      <label for="niche">Nicho principal</label>
+      <select id="niche"></select>
+      <span class="label">Ciudad donde produces</span>
+      <div class="seg" id="city" role="radiogroup" aria-label="Ciudad"></div>
+    </div>
+  </section>
+
+  <!-- Paso 2 -->
+  <section class="step" data-step="2" hidden>
+    <div class="card">
+      <h2>Tu audiencia</h2>
+      <p class="hint">Lo ves en TikTok Studio → Analíticas → Seguidores.</p>
+      <span class="label">Seguidores que están en Perú</span>
+      <div class="seg wrap" id="peruBand" role="radiogroup" aria-label="Seguidores en Perú"></div>
+      <label for="ageRange">Edad principal de tu audiencia</label>
+      <select id="ageRange"></select>
+    </div>
+    <h2 class="title">Lo que mueve tu precio</h2>
+    <div class="chips" id="factorChips"></div>
+    <p class="note" id="levelNote"></p>
+  </section>
+
+  <!-- Paso 3 -->
+  <section class="step" data-step="3" hidden>
+    <h2 class="title">Tu tarifa por publicación</h2>
+    <p class="hint">S/ sin pauta · redondeado a S/ 10 · el slider marca dónde cae la recomendada entre mínima y premium</p>
+    <div id="rateCards" class="rates"></div>
+  </section>
+
+  <!-- Paso 4 -->
+  <section class="step" data-step="4" hidden>
+    <div class="card">
+      <h2>Datos de la campaña</h2>
+      <label for="brand">Marca o cliente</label>
+      <input id="brand" autocomplete="off" placeholder="Nombre de la marca">
+      <label for="market">Mercado de la campaña</label>
+      <select id="market"></select>
+      <label for="complexity">Complejidad de producción</label>
+      <select id="complexity"></select>
+      <label for="exclusivity">Exclusividad de categoría</label>
+      <select id="exclusivity"></select>
+      <p class="hint">No trabajar con la competencia por ese tiempo. Suma 20% a 50%.</p>
+      <label for="urgency">Urgencia</label>
+      <select id="urgency"></select>
+      <label for="extraCosts">Costos directos adicionales</label>
+      <div class="affix"><span>S/</span><input id="extraCosts" type="number" inputmode="decimal" min="0" step="10"></div>
+      <p class="hint">Movilidad, locación, vestuario o productos que compras tú.</p>
+      <span class="label">Comprobante</span>
+      <div class="seg" id="billing" role="radiogroup" aria-label="Comprobante"></div>
+      <label class="check" id="grossWrap" hidden><input type="checkbox" id="rhGrossUp"> Subir el monto para recibir el total completo después de la retención</label>
+    </div>
+
+    <div class="card">
+      <div class="row-head"><h2>Entregables</h2><span class="muted" id="delivCount"></span></div>
+      <div id="deliverables"></div>
+      <button type="button" class="ghost" id="addDeliv">+ Agregar entregable</button>
+    </div>
+
+    <div class="card proposal" id="proposal"></div>
+
+    <div class="card">
+      <h2>Rango de negociación</h2>
+      <div class="tiers" id="tiers"></div>
+      <label for="offer">¿Cuánto ofreció la marca?</label>
+      <div class="affix"><span>S/</span><input id="offer" type="number" inputmode="decimal" min="0" step="10" placeholder="opcional"></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" id="copyWa">Copiar para WhatsApp</button>
+      <a class="secondary" id="openWa" href="#" target="_blank" rel="noopener">Abrir en WhatsApp</a>
+      <button type="button" class="secondary" id="pdfBtn">Descargar PDF</button>
+      <p class="status" id="status" aria-live="polite"></p>
+      <label for="waText" class="label">Texto del mensaje (puedes editarlo antes de copiar)</label>
+      <textarea id="waText" rows="10"></textarea>
+    </div>
+
+    <p class="fine">Las tarifas son referenciales: una guía para negociar, no un precio oficial. Tipo de cambio
+      <input id="fx" type="number" inputmode="decimal" min="0" step="0.01" aria-label="Tipo de cambio soles por dólar"> S/ por US$.</p>
+  </section>
+</main>
+
+<footer class="bar">
+  <button type="button" class="ghost" id="prev">Atrás</button>
+  <button type="button" class="primary" id="next">Siguiente</button>
+</footer>
+
+<dialog id="how">
+  <form method="dialog">
+    <h2>¿Cómo se calcula?</h2>
+    <ol>
+      <li><b>Nivel por alcance.</b> En TikTok pesan más las vistas que los seguidores. Tus vistas promedio se convierten en "seguidores equivalentes" (vistas ÷ 0.30) y se combinan con tus seguidores reales (40% seguidores, 60% vistas), sin pasar de la mitad o el doble de tus seguidores.</li>
+      <li><b>Precio base.</b> Un video dedicado vale S/ 350 a los 8 mil y sube con la curva 350 × (nivel ÷ 8 000)^0.8: unos S/ 730 a los 20 mil y S/ 1 515 a los 50 mil. El piso es S/ 150.</li>
+      <li><b>Factores de audiencia.</b> % en Perú, edad, engagement, nicho y ciudad multiplican el precio. El factor combinado va de ×0.70 a ×1.40.</li>
+      <li><b>Formato.</b> Integración ×0.6, carrusel ×0.7, LIVE ×0.8, UGC sin publicar ×0.75, serie de 3 ×2.6, repost en Instagram ×0.4.</li>
+      <li><b>Campaña.</b> Producción media +15% o alta +35%, urgencia +15% o +30%, exclusividad +20% a +50%, campaña internacional +20%.</li>
+      <li><b>Derechos y pauta</b>, por cada 30 días: Spark Ads 30%, uso orgánico de la marca 15%, uso en anuncios de la marca 40%. Perpetuo: 100% (orgánico) o 150% (pauta). Si la marca invierte mucho en pauta, sube hasta ×1.3.</li>
+      <li><b>Recibo por honorarios.</b> Si pasa de S/ 1 500, la empresa retiene 8% y lo paga a SUNAT. Puedes subir el monto para recibir el total completo.</li>
+    </ol>
+    <p class="hint">Calibrado con referencias del mercado peruano 2026: Funnel.pe (micro: S/ 800–4 500 por post), Paul Siccha (8k: S/ 300–800; 45k: S/ 1 500–4 000) y UGC.red (video corto: S/ 250–1 200). Las fuentes completas están en el README.</p>
+    <button class="primary" value="ok">Entendido</button>
+  </form>
+</dialog>
+
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
