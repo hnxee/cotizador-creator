@@ -306,6 +306,13 @@ import { buildPdf, pdfFilename } from './pdf.js';
   // Descargas: en Claude usa la capacidad "downloads"; fuera de Claude, la descarga normal del navegador.
   let downloads;
   const claudeDownloads = window.claude?.use ? window.claude.use('downloads').then(d => { downloads = d; return d; }).catch(() => null) : Promise.resolve(null);
+  if (window.claude?.use) {
+    claudeDownloads.then(d => {
+      if (d) return;
+      $('pdfBtn').hidden = true;
+      status('Para descargar el PDF, abre el cotizador desde tu cuenta de Claude o desde la versión web.');
+    });
+  }
 
   $('pdfBtn').addEventListener('click', async () => {
     const JsPDF = window.jspdf?.jsPDF;
@@ -317,7 +324,8 @@ import { buildPdf, pdfFilename } from './pdf.js';
     status('Preparando PDF…');
     if (window.claude?.use) {
       const d = downloads ?? await claudeDownloads;
-      if (d) {
+      if (!d) { status('La descarga no está disponible aquí. Usa "Copiar para WhatsApp".'); return; }
+      {
         try {
           await d.save({ filename, data: doc.output('blob') });
           status('PDF listo.');
